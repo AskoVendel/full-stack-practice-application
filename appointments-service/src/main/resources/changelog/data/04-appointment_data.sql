@@ -1,0 +1,2 @@
+--liquibase formatted sql
+--changeset Asko:01-appointment_data.sql

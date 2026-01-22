@@ -7,5 +7,7 @@
   <include file="01-slots_dental_data.sql" relativeToChangelogFile="true"/>
   <include file="01-slots_gp_data.sql" relativeToChangelogFile="true"/>
   <include file="01-slots_mental_health_data.sql" relativeToChangelogFile="true"/>
+  <include file="02-patient_data.sql" relativeToChangelogFile="true"/>
+  <include file="03-practitioner_data.sql" relativeToChangelogFile="true"/>
 
 </databaseChangeLog>
