@@ -16,8 +16,9 @@ public class SlotController {
     return slotService.getSlot(id);
   }
 
-  @Get("{?params*}")
+  @Get("{?*}")
   public List<Slot> getSlots(@Nullable SlotParams params) {
+    if (params == null) params = new SlotParams();
     return slotService.getSlots(params);
   }
 

@@ -28,10 +28,29 @@ public class SlotRepository {
   }
 
   private String buildFilters(SlotParams params) {
-    //TODO: build filters here
+    String sql = " WHERE 1=1";
 
-    return "";
+    if (params.getStatus() != null) {
+      sql += " AND status = '" + params.getStatus() + "'";
+    }
+
+    if (params.getService() != null) {
+      sql += " AND service = '" + params.getService() + "'";
+    }
+
+    if (params.getTime() != null) {
+      sql += " AND start_time <= '" + params.getTime() + "'";
+      sql += " AND end_time > '" + params.getTime() + "'";
+    }
+
+    return sql;
   }
+
+  public void updateStatus(Long slotId, String status) {
+    String sql = "UPDATE slot SET status = ? WHERE id = ?";
+    jdbcTemplate.update(sql, status, slotId);
+  }
+
 
   private static class SlotRowMapper implements RowMapper<Slot> {
     @Override
