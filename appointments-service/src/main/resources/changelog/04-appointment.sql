@@ -8,7 +8,7 @@ CREATE TABLE IF NOT EXISTS appointment
     patient_id         BIGINT NOT NULL,
     practitioner_id    BIGINT NOT NULL,
     status             TEXT NOT NULL,
-    comment            TEXT NOT NULL,
+    comment            TEXT,
 
     CONSTRAINT fk_appointment_slot
         FOREIGN KEY (slot_id)

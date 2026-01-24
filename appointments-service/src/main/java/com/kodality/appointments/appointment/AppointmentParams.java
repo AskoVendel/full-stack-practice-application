@@ -5,8 +5,8 @@ import lombok.Data;
 
 @Data
 public class AppointmentParams {
-    private long patientId;
-    private long practitionerId;
+    private Long patientId;
+    private Long practitionerId;
     private String status;
     private String service;
 }
