@@ -1,0 +1,28 @@
+<fieldset>
+    <legend>Slot</legend>
+
+    <label>Service</label>
+    <input type="text" [value]="slot.service" disabled />
+
+    <label>Start</label>
+    <input type="text" [value]="slot.startTime" disabled />
+
+    <label>End</label>
+    <input type="text" [value]="slot.endTime" disabled />
+</fieldset>
+
+<select [(ngModel)]="appointment.patientId">
+    <option *ngFor="let p of patients" [value]="p.id">
+        {{ p.firstName }} {{ p.lastName }}
+    </option>
+</select>
+
+<select [(ngModel)]="appointment.practitionerId">
+    <option *ngFor="let d of practitioners" [value]="d.id">
+        {{ d.name }}
+    </option>
+</select>
+
+<textarea [(ngModel)]="appointment.comment"></textarea>
+
+<button (click)="book()">Book</button>

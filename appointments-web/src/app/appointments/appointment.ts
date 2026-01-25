@@ -1,3 +1,8 @@
 export interface Appointment {
-  //TODO: define fields here
+    id: number;
+    slotId: number;
+    patientId: number;
+    practitionerId: number;
+    status: string;
+    comment: string;
 }

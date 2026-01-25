@@ -12,4 +12,8 @@ export class SlotService {
     return this.http.get<Slot[]>('/api/slots');
   }
 
+  public getSlot(id: number): Observable<Slot> {
+    return this.http.get<Slot>(`/api/slots/${id}`);
+  }
+
 }

@@ -1,16 +1,20 @@
 <h3>Slots</h3>
 <table class="slot-list">
+  <thead>
   <tr>
     <th>Status</th>
     <th>Service</th>
     <th>Start</th>
     <th>End</th>
   </tr>
-  <tr *ngFor="let slot of slots">
+  </thead>
+  <tbody>
+  <tr *ngFor="let slot of slots" (click)="selectSlot(slot)">
     <td>{{slot.status}}</td>
     <td>{{slot.service}}</td>
     <td>{{slot.startTime}}</td>
     <td>{{slot.endTime}}</td>
   </tr>
+  </tbody>
 </table>
 

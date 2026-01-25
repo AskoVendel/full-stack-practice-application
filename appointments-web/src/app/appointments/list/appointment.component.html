@@ -1,3 +1,22 @@
 <h3>Add view here</h3>
+<table class="appointment-list">
+    <thead>
+    <tr>
+        <th>Status</th>
+        <th>Times</th>
+        <th>Service</th>
+        <th>Patient</th>
+        <th>Practitioner</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr *ngFor="let appointment of appointments">
+        <td>{{appointment.status}}</td>
+        <td>{{appointment.slotId}}</td>
+        <td>{{appointment.patientId}}</td>
+        <td>{{appointment.practitionerId}}</td>
+    </tr>
+    </tbody>
+</table>
 
 

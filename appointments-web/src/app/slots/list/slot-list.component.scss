@@ -10,5 +10,12 @@
     border-bottom: 1px dashed;
     padding: 2rem;
   }
+
+.slot-list tr {
+  cursor: pointer;
+}
+.slot-list tr:hover {
+  background-color: #f0f0f0;
+}
 }
 
