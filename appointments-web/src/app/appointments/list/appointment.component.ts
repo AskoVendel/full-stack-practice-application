@@ -6,6 +6,8 @@ import { Appointment } from '../appointment';
 import { PatientService } from '../../Patients/patient.service';
 import { PractitionerService } from '../../Practitioners/practitioner.service';
 import { SlotService } from '../../slots/slot.service';
+import { ServiceCategory } from '../../ServiceCategory/service-category';
+import { ServiceCategoryService } from '../../ServiceCategory/service-category.service';
 
 @Component({
   standalone: true,
@@ -22,10 +24,11 @@ export class AppointmentComponent implements OnInit {
     private appointmentService: AppointmentService,
     private patientService: PatientService,
     private practitionerService: PractitionerService,
-    private slotService: SlotService
+    private slotService: SlotService,
+    private serviceCategoryService: ServiceCategoryService
   ) {}
 
-  filters: {
+  public filters: {
     patientId?: number;
     practitionerId?: number;
     status?: string;
@@ -34,7 +37,8 @@ export class AppointmentComponent implements OnInit {
 
   public patients: any[] = [];
   public practitioners: any[] = [];
-  public services: string[] = [];
+  public serviceOptions: ServiceCategory[] = [];
+  public serviceMap: Record<string, string> = {};
 
   load() {
     const params: any = { ...this.filters };
@@ -49,14 +53,19 @@ export class AppointmentComponent implements OnInit {
       .subscribe(a => this.appointments = a);
   }
 
+  getServiceName(code: string): string {
+      return this.serviceMap[code] ?? code;
+    }
+
   ngOnInit(): void {
-    this.load();
 
     this.patientService.getPatients().subscribe(p => this.patients = p);
     this.practitionerService.getPractitioners().subscribe(p => this.practitioners = p);
-    this.slotService.getSlots().subscribe(slots => {
-      this.services = Array.from(new Set(slots.map(s => s.service)));
+    this.serviceCategoryService.getServices().subscribe(services => {
+      this.serviceOptions = services;
+      this.serviceMap = Object.fromEntries(services.map(s => [s.code, s.name]));
     });
+    this.load();
   }
 
 }

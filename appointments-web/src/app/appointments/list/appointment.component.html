@@ -23,8 +23,8 @@
 
     <select [(ngModel)]="filters.service">
         <option value="">All services</option>
-        <option *ngFor="let s of services" [value]="s">
-            {{ s }}
+        <option *ngFor="let s of serviceOptions" [value]="s.code">
+            {{ s.name }}
         </option>
     </select>
 
@@ -46,7 +46,7 @@
     <tr *ngFor="let a of appointments">
         <td>{{ a.status }}</td>
         <td>{{ a.startTime }} – {{ a.endTime }}</td>
-        <td>{{ a.service }}</td>
+        <td>{{ getServiceName(a.service) }}</td>
         <td>{{ a.patientName }}</td>
         <td>{{ a.practitionerName }}</td>
     </tr>

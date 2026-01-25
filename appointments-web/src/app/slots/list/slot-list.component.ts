@@ -5,6 +5,8 @@ import { Router } from '@angular/router';
 import { RouterModule } from '@angular/router';
 import { CommonModule, NgFor } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { ServiceCategory } from '../../ServiceCategory/service-category';
+import { ServiceCategoryService } from '../../ServiceCategory/service-category.service';
 
 @Component({
   standalone: true,
@@ -16,13 +18,15 @@ import { FormsModule } from '@angular/forms';
 export class SlotListComponent implements OnInit {
 
   public slots: Slot[] = [];
+  public filters: { status?: string; service?: string } = {};
 
-  filters: {
-      status?: string;
-      service?: string;
-    } = {};
+  public serviceMap: Record<string, string> = {};
+  public serviceOptions: ServiceCategory[] = [];
 
-  constructor(private slotService: SlotService, private router: Router) {
+  constructor(
+      private slotService: SlotService,
+      private router: Router,
+      private serviceCategoryService: ServiceCategoryService) {
   }
 
   load() {
@@ -43,7 +47,19 @@ export class SlotListComponent implements OnInit {
           });
       }
 
+  getServiceName(slot: Slot) {
+      return this.serviceMap[slot.service] ?? slot.service;
+    }
+
   public ngOnInit(): void {
+
+    this.serviceCategoryService.getServices().subscribe(services => {
+          this.serviceOptions = services;
+          this.serviceMap = Object.fromEntries(
+            services.map(s => [s.code, s.name])
+          );
+        });
+
     this.load();
   }
 
