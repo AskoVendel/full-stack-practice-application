@@ -3,6 +3,7 @@ package com.kodality.appointments.appointment;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.time.OffsetDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 import lombok.RequiredArgsConstructor;
@@ -164,6 +165,58 @@ public class AppointmentRepository {
 
         Integer count = jdbcTemplate.queryForObject(sql, Integer.class, practitionerId, end, start, excludeId);
         return count != null && count > 0;
+    }
+
+    public List<AppointmentView> getAppointmentViews(AppointmentParams params) {
+        String sql = """
+        SELECT
+          a.id,
+          a.status,
+          s.service,
+          s.start_time,
+          s.end_time,
+          p.first_name || ' ' || p.last_name AS patient_name,
+          pr.name AS practitioner_name
+        FROM appointment a
+        JOIN slot s ON s.id = a.slot_id
+        JOIN patient p ON p.id = a.patient_id
+        JOIN practitioner pr ON pr.id = a.practitioner_id
+        WHERE 1=1
+    """;
+
+        List<Object> args = new ArrayList<>();
+        if (params != null) {
+            if (params.getPatientId() != null) {
+                sql += " AND p.id = ?";
+                args.add(params.getPatientId());
+            }
+            if (params.getPractitionerId() != null) {
+                sql += " AND pr.id = ?";
+                args.add(params.getPractitionerId());
+            }
+            if (params.getStatus() != null) {
+                sql += " AND a.status = ?";
+                args.add(params.getStatus());
+            }
+            if (params.getService() != null) {
+                sql += " AND s.service = ?";
+                args.add(params.getService());
+            }
+        }
+
+        sql += " ORDER BY s.start_time";
+
+        return jdbcTemplate.query(sql, args.toArray(), (rs, rowNum) -> {
+            AppointmentView v = new AppointmentView();
+            v.setId(rs.getLong("id"));
+            v.setStatus(rs.getString("status"));
+            v.setService(rs.getString("service"));
+            v.setStartTime(rs.getObject("start_time", OffsetDateTime.class));
+            v.setEndTime(rs.getObject("end_time", OffsetDateTime.class));
+            v.setPatientName(rs.getString("patient_name"));
+            v.setPractitionerName(rs.getString("practitioner_name"));
+            return v;
+        });
     }
 
     private static class AppointmentRowMapper implements RowMapper<Appointment> {

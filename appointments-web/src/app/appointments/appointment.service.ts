@@ -19,7 +19,7 @@ export class AppointmentService {
       return this.http.delete<void>(`/api/appointments/${id}`);
     }
 
-    public getAppointments(): Observable<Appointment[]> {
-      return this.http.get<Appointment[]>('/api/appointments');
+    public getAppointments(filters?: any): Observable<Appointment[]> {
+      return this.http.get<Appointment[]>('/api/appointments/views', { params: filters });
     }
 }

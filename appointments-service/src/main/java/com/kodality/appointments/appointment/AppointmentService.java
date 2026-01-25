@@ -4,7 +4,7 @@ import com.kodality.appointments.slot.Slot;
 import com.kodality.appointments.slot.SlotService;
 import com.kodality.appointments.patient.PatientRepository;
 import com.kodality.appointments.practitioner.PractitionerRepository;
-import com.kodality.appointments.slot.SlotStatus;
+import jakarta.annotation.Nullable;
 import jakarta.inject.Singleton;
 import lombok.RequiredArgsConstructor;
 
@@ -108,10 +108,14 @@ public class AppointmentService {
         appointmentRepository.update(appointment);
 
         if (!existing.getSlotId().equals(appointment.getSlotId())) {
-            slotService.updateStatus(existing.getSlotId(), "free"); // free old slot
-            slotService.updateStatus(appointment.getSlotId(), "busy"); // occupy new slot
+            slotService.updateStatus(existing.getSlotId(), "free");
+            slotService.updateStatus(appointment.getSlotId(), "busy");
         }
 
         return appointment;
+    }
+
+    public List<AppointmentView> getAppointmentViews(AppointmentParams params) {
+        return appointmentRepository.getAppointmentViews(params);
     }
 }

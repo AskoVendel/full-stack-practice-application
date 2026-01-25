@@ -1,4 +1,22 @@
 <h3>Slots</h3>
+
+<div class="filters">
+  <select [(ngModel)]="filters.status">
+    <option value="">All statuses</option>
+    <option value="free">Free</option>
+    <option value="busy">Busy</option>
+  </select>
+
+  <select [(ngModel)]="filters.service">
+    <option value="">All services</option>
+    <option value="dental">Dental</option>
+    <option value="mental-health">Mental health</option>
+    <option value="gp">Gp</option>
+  </select>
+
+  <button (click)="load()">Apply filters</button>
+</div>
+
 <table class="slot-list">
   <thead>
   <tr>

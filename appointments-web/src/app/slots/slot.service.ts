@@ -8,12 +8,12 @@ export class SlotService {
 
   constructor(private readonly http: HttpClient) {}
 
-  public getSlots(): Observable<Slot[]> {
-    return this.http.get<Slot[]>('/api/slots');
-  }
-
   public getSlot(id: number): Observable<Slot> {
     return this.http.get<Slot>(`/api/slots/${id}`);
+  }
+
+  public getSlots(params?: any): Observable<Slot[]> {
+    return this.http.get<Slot[]>('/api/slots', { params });
   }
 
 }

@@ -1,8 +1,9 @@
 export interface Appointment {
-    id: number;
-    slotId: number;
-    patientId: number;
-    practitionerId: number;
-    status: string;
-    comment: string;
+  id: number;
+  status: string;
+  service: string;
+  startTime: string;
+  endTime: string;
+  patientName: string;
+  practitionerName: string;
 }

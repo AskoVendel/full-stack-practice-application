@@ -38,12 +38,11 @@ export class AppointmentDetailsComponent implements OnInit {
     const slotId = this.route.snapshot.queryParamMap.get('slotId');
 
     if (slotId) {
-      this.slotService.getSlot(+slotId).subscribe(slot => {
+      this.slotService.getSlot(+slotId).subscribe((slot: Slot) => {
         this.slot = slot;
       });
     }
 
-    // ✅ MOVE THESE INSIDE ngOnInit
     this.patientService.getPatients()
       .subscribe((p: Patient[]) => this.patients = p);
 

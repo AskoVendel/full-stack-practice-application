@@ -1,7 +1,5 @@
 package com.kodality.appointments.appointment;
 
-import com.kodality.appointments.slot.Slot;
-import com.kodality.appointments.slot.SlotParams;
 import io.micronaut.http.annotation.*;
 import jakarta.annotation.Nullable;
 import java.util.List;
@@ -40,5 +38,13 @@ public class AppointmentController {
     @Get("/{id}")
     public Appointment getSlot(Long id) {
         return appointmentService.getAppointment(id);
+    }
+
+    @Get("/views")
+    public List<AppointmentView> getAppointmentViews(@Nullable AppointmentParams params) {
+        if (params == null) {
+            params = new AppointmentParams();
+        }
+        return appointmentService.getAppointmentViews(params);
     }
 }
