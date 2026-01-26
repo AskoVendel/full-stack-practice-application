@@ -17,6 +17,25 @@
             disabled
     />
 
+
+    <!-- Appointment info (always visible, empty if not booked) -->
+    <input
+            type="text"
+            [value]="getPatientName()"
+            disabled
+    />
+
+    <input
+            type="text"
+            [value]="getPractitionerName()"
+            disabled
+    />
+
+    <textarea
+            [value]="appointment.comment || ''"
+            disabled
+    ></textarea>
+
 </fieldset>
 
 <select [(ngModel)]="appointment.patientId">

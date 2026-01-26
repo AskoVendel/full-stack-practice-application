@@ -109,4 +109,17 @@ export class AppointmentDetailsComponent implements OnInit {
       error: err => alert(err.error?.message ?? 'Update failed')
     });
   }
+
+  getPatientName(): string {
+    if (!this.appointment?.patientId) return '';
+    const p = this.patients.find(pt => pt.id === this.appointment.patientId);
+    return p ? `${p.firstName} ${p.lastName}` : '';
+  }
+
+  getPractitionerName(): string {
+    if (!this.appointment?.practitionerId) return '';
+    const d = this.practitioners.find(dr => dr.id === this.appointment.practitionerId);
+    return d ? d.name : '';
+  }
+
 }

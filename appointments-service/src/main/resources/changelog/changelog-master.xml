@@ -6,6 +6,7 @@
 
   <changeSet id="create_schema" author="maksim.boiko@kodality.com">
     <sql>
+      DROP SCHEMA IF EXISTS appointments CASCADE;
       CREATE SCHEMA if NOT EXISTS appointments;
       SET search_path TO appointments,public;
     </sql>
