@@ -65,6 +65,10 @@ export class AppointmentComponent implements OnInit {
     this.router.navigate(['appointments', appointment.id]);
   }
 
+  goToSlots(): void {
+    this.router.navigate(['/slots']);
+  }
+
   ngOnInit(): void {
 
     this.patientService.getPatients().subscribe(p => this.patients = p);

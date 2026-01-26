@@ -2,12 +2,12 @@
     <h3>Appointment Details</h3>
 
     <fieldset class="readonly-fields">
-        <input type="text" [value]="slot?.service || appointment.service" disabled placeholder="Service" />
-        <input type="text" [value]="slot?.startTime || appointment.startTime" disabled placeholder="Start Time" />
-        <input type="text" [value]="slot?.endTime || appointment.endTime" disabled placeholder="End Time" />
-        <input type="text" [value]="getPatientName()" disabled placeholder="Patient" />
-        <input type="text" [value]="getPractitionerName()" disabled placeholder="Practitioner" />
-        <textarea [value]="appointment.comment || ''" disabled placeholder="Comment"></textarea>
+        <input type="text" [value]="slot?.service || appointment.service" readonly placeholder="Service" />
+        <input type="text" [value]="slot?.startTime || appointment.startTime" readonly placeholder="Start Time" />
+        <input type="text" [value]="slot?.endTime || appointment.endTime" readonly placeholder="End Time" />
+        <input type="text" [value]="getPatientName()" readonly placeholder="Patient" />
+        <input type="text" [value]="getPractitionerName()" readonly placeholder="Practitioner" />
+        <textarea [value]="appointment.comment || ''" readonly placeholder="Comment"></textarea>
     </fieldset>
 
     <select [(ngModel)]="appointment.patientId">
@@ -23,6 +23,8 @@
     <textarea [(ngModel)]="appointment.comment" placeholder="Comment"></textarea>
 
     <div class="buttons">
+        <button (click)="goToAppointments()">Back to Appointments</button>
+
         <button *ngIf="!appointment?.id && slot" (click)="book()">Book</button>
         <button *ngIf="appointment?.id" (click)="update()">Update</button>
         <button *ngIf="appointment?.id" (click)="cancel()">Cancel Appointment</button>

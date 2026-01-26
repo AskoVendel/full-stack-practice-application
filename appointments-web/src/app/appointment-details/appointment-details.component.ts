@@ -52,7 +52,6 @@ export class AppointmentDetailsComponent implements OnInit {
         .subscribe(a => {
           this.appointment = a;
 
-          // Only fetch slot if appointment has slotId
           if (!this.slot && this.appointment.slotId) {
             this.slotService.getSlots({ id: this.appointment.slotId }).subscribe(slots => {
               this.slot = slots[0];
@@ -63,6 +62,10 @@ export class AppointmentDetailsComponent implements OnInit {
 
     this.patientService.getPatients().subscribe(p => this.patients = p);
     this.practitionerService.getPractitioners().subscribe(p => this.practitioners = p);
+  }
+
+  goToAppointments(): void {
+    this.router.navigate(['/appointments']);
   }
 
   book(): void {
@@ -110,6 +113,7 @@ export class AppointmentDetailsComponent implements OnInit {
       next: () => alert('Appointment updated successfully!'),
       error: err => alert(err.error?.message ?? 'Update failed')
     });
+    this.router.navigate(['/appointments']);
   }
 
   getPatientName(): string {

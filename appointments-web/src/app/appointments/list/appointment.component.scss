@@ -56,3 +56,20 @@
     background-color: #f0f0f0;
   }
 }
+
+.filters-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.filters select,
+.filters button {
+  margin-right: 5px;
+}
+
+.right-button button {
+  white-space: nowrap;
+}

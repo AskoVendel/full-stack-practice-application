@@ -51,6 +51,10 @@ export class SlotListComponent implements OnInit {
       return this.serviceMap[slot.service] ?? slot.service;
     }
 
+  goToAppointments(): void {
+    this.router.navigate(['/appointments']);
+  }
+
   public ngOnInit(): void {
 
     this.serviceCategoryService.getServices().subscribe(services => {
