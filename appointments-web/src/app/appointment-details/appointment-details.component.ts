@@ -48,10 +48,11 @@ export class AppointmentDetailsComponent implements OnInit {
     }
 
     if (appointmentId && appointmentId !== 'new') {
-      this.appointmentService.getAppointments({ id: +appointmentId })
+      this.appointmentService.getAppointment(+appointmentId)
         .subscribe(a => {
-          this.appointment = a[0];
+          this.appointment = a;
 
+          // Only fetch slot if appointment has slotId
           if (!this.slot && this.appointment.slotId) {
             this.slotService.getSlots({ id: this.appointment.slotId }).subscribe(slots => {
               this.slot = slots[0];
