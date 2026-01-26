@@ -1,38 +1,39 @@
 <h3>Slots</h3>
 
-<div class="filters">
-  <select [(ngModel)]="filters.status">
-    <option value="">All statuses</option>
-    <option value="free">Free</option>
-    <option value="busy">Busy</option>
-  </select>
+<div class="slots-container">
+  <div class="filters">
+    <select [(ngModel)]="filters.status">
+      <option value="">All statuses</option>
+      <option value="free">Free</option>
+      <option value="busy">Busy</option>
+    </select>
 
-  <select [(ngModel)]="filters.service">
-    <option value="">All services</option>
-    <option *ngFor="let s of serviceOptions" [value]="s.code">
-      {{ s.name }}
-    </option>
-  </select>
+    <select [(ngModel)]="filters.service">
+      <option value="">All services</option>
+      <option *ngFor="let s of serviceOptions" [value]="s.code">
+        {{ s.name }}
+      </option>
+    </select>
 
-  <button (click)="load()">Apply filters</button>
+    <button (click)="load()">Apply filters</button>
 </div>
 
 <table class="slot-list">
-  <thead>
-  <tr>
-    <th>Status</th>
-    <th>Service</th>
-    <th>Start</th>
-    <th>End</th>
-  </tr>
-  </thead>
-  <tbody>
-  <tr *ngFor="let slot of slots" (click)="selectSlot(slot)">
-    <td>{{slot.status}}</td>
-    <td>{{ getServiceName(slot) }}</td>
-    <td>{{slot.startTime}}</td>
-    <td>{{slot.endTime}}</td>
-  </tr>
-  </tbody>
-</table>
-
+    <thead>
+    <tr>
+      <th>Status</th>
+      <th>Service</th>
+      <th>Start</th>
+      <th>End</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr *ngFor="let slot of slots" (click)="selectSlot(slot)">
+      <td>{{slot.status}}</td>
+      <td>{{ getServiceName(slot) }}</td>
+      <td>{{slot.startTime}}</td>
+      <td>{{slot.endTime}}</td>
+    </tr>
+    </tbody>
+  </table>
+</div>

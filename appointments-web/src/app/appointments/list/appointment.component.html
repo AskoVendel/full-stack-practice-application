@@ -1,56 +1,56 @@
 <h3>Appointments</h3>
 
-<div class="filters">
-    <select [(ngModel)]="filters.patientId">
-        <option value="">All patients</option>
-        <option *ngFor="let p of patients" [value]="p.id">
-            {{ p.firstName }} {{ p.lastName }}
-        </option>
-    </select>
+<div class="appointments-container">
+    <div class="filters">
+        <select [(ngModel)]="filters.patientId">
+            <option value="">All patients</option>
+            <option *ngFor="let p of patients" [value]="p.id">
+                {{ p.firstName }} {{ p.lastName }}
+            </option>
+        </select>
 
-    <select [(ngModel)]="filters.practitionerId">
-        <option value="">All practitioners</option>
-        <option *ngFor="let d of practitioners" [value]="d.id">
-            {{ d.name }}
-        </option>
-    </select>
+        <select [(ngModel)]="filters.practitionerId">
+            <option value="">All practitioners</option>
+            <option *ngFor="let d of practitioners" [value]="d.id">
+                {{ d.name }}
+            </option>
+        </select>
 
-    <select [(ngModel)]="filters.status">
-        <option value="">All statuses</option>
-        <option value="active">Active</option>
-        <option value="cancelled">Cancelled</option>
-    </select>
+        <select [(ngModel)]="filters.status">
+            <option value="">All statuses</option>
+            <option value="active">Active</option>
+            <option value="cancelled">Cancelled</option>
+        </select>
 
-    <select [(ngModel)]="filters.service">
-        <option value="">All services</option>
-        <option *ngFor="let s of serviceOptions" [value]="s.code">
-            {{ s.name }}
-        </option>
-    </select>
+        <select [(ngModel)]="filters.service">
+            <option value="">All services</option>
+            <option *ngFor="let s of serviceOptions" [value]="s.code">
+                {{ s.name }}
+            </option>
+        </select>
 
-    <button (click)="load()">Apply filters</button>
+        <button (click)="load()">Apply filters</button>
+    </div>
+
+    <table class="appointment-list">
+        <thead>
+        <tr>
+            <th>Status</th>
+            <th>Time</th>
+            <th>Service</th>
+            <th>Patient</th>
+            <th>Practitioner</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr *ngFor="let a of appointments" (click)="selectAppointment(a)">
+            <td>{{ a.status }}</td>
+            <td>{{ a.startTime }} – {{ a.endTime }}</td>
+            <td>{{ getServiceName(a.service) }}</td>
+            <td>{{ a.patientName }}</td>
+            <td>{{ a.practitionerName }}</td>
+        </tr>
+        </tbody>
+    </table>
 </div>
-
-<table class="appointment-list">
-    <thead>
-    <tr>
-        <th>Status</th>
-        <th>Time</th>
-        <th>Service</th>
-        <th>Patient</th>
-        <th>Practitioner</th>
-    </tr>
-    </thead>
-
-    <tbody>
-    <tr *ngFor="let a of appointments" (click)="selectAppointment(a)">
-        <td>{{ a.status }}</td>
-        <td>{{ a.startTime }} – {{ a.endTime }}</td>
-        <td>{{ getServiceName(a.service) }}</td>
-        <td>{{ a.patientName }}</td>
-        <td>{{ a.practitionerName }}</td>
-    </tr>
-    </tbody>
-</table>
-
-
