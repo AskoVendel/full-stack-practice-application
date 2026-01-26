@@ -1,4 +1,10 @@
 # Appointments App
+
+## NOTES
+
+* I added some tests to test basic backend functionality
+* The way some fields work in component details view is not good, but I ran out of time to improve them
+
 This repository contains template applications (both backend and frontend) for "Appointments App" test assignment.
 
 ## Prerequisites
