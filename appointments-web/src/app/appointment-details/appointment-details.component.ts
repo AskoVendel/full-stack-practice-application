@@ -15,7 +15,8 @@ import { Practitioner } from '../Practitioners/practitioner';
   standalone: true,
   selector: 'appointment-details',
   imports: [CommonModule, FormsModule],
-  templateUrl: './appointment-details.component.html'
+  templateUrl: './appointment-details.component.html',
+  styleUrl: 'appointment-details.component.scss'
 })
 export class AppointmentDetailsComponent implements OnInit {
 

@@ -1,56 +1,30 @@
-<fieldset>
-    <input
-            type="text"
-            [value]="slot ? slot.service : appointment.service"
-            disabled
-    />
+<div class="container">
+    <h3>Appointment Details</h3>
 
-    <input
-            type="text"
-            [value]="slot ? slot.startTime : appointment.startTime"
-            disabled
-    />
+    <fieldset class="readonly-fields">
+        <input type="text" [value]="slot?.service || appointment.service" disabled placeholder="Service" />
+        <input type="text" [value]="slot?.startTime || appointment.startTime" disabled placeholder="Start Time" />
+        <input type="text" [value]="slot?.endTime || appointment.endTime" disabled placeholder="End Time" />
+        <input type="text" [value]="getPatientName()" disabled placeholder="Patient" />
+        <input type="text" [value]="getPractitionerName()" disabled placeholder="Practitioner" />
+        <textarea [value]="appointment.comment || ''" disabled placeholder="Comment"></textarea>
+    </fieldset>
 
-    <input
-            type="text"
-            [value]="slot ? slot.endTime : appointment.endTime"
-            disabled
-    />
+    <select [(ngModel)]="appointment.patientId">
+        <option value="" disabled selected>Select patient</option>
+        <option *ngFor="let p of patients" [value]="p.id">{{ p.firstName }} {{ p.lastName }}</option>
+    </select>
 
+    <select [(ngModel)]="appointment.practitionerId">
+        <option value="" disabled selected>Select practitioner</option>
+        <option *ngFor="let d of practitioners" [value]="d.id">{{ d.name }}</option>
+    </select>
 
-    <!-- Appointment info (always visible, empty if not booked) -->
-    <input
-            type="text"
-            [value]="getPatientName()"
-            disabled
-    />
+    <textarea [(ngModel)]="appointment.comment" placeholder="Comment"></textarea>
 
-    <input
-            type="text"
-            [value]="getPractitionerName()"
-            disabled
-    />
-
-    <textarea
-            [value]="appointment.comment || ''"
-            disabled
-    ></textarea>
-
-</fieldset>
-
-<select [(ngModel)]="appointment.patientId">
-    <option *ngFor="let p of patients" [value]="p.id">
-        {{ p.firstName }} {{ p.lastName }}
-    </option>
-</select>
-
-<select [(ngModel)]="appointment.practitionerId">
-    <option *ngFor="let d of practitioners" [value]="d.id">
-        {{ d.name }}
-    </option>
-</select>
-
-<textarea [(ngModel)]="appointment.comment"></textarea>
-<button *ngIf="!appointment?.id && slot" (click)="book()">Book</button>
-<button *ngIf="appointment?.id" (click)="update()">Update</button>
-<button *ngIf="appointment?.id" (click)="cancel()">Cancel Appointment</button>
+    <div class="buttons">
+        <button *ngIf="!appointment?.id && slot" (click)="book()">Book</button>
+        <button *ngIf="appointment?.id" (click)="update()">Update</button>
+        <button *ngIf="appointment?.id" (click)="cancel()">Cancel Appointment</button>
+    </div>
+</div>
