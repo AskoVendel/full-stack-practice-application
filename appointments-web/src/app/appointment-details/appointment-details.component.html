@@ -32,5 +32,5 @@
 </select>
 
 <textarea [(ngModel)]="appointment.comment"></textarea>
-
+<button *ngIf="appointment?.id" (click)="cancel()">Cancel Appointment</button>
 <button (click)="book()">Book</button>

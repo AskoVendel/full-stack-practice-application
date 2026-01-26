@@ -76,4 +76,27 @@ export class AppointmentDetailsComponent implements OnInit {
       error: err => alert(err.error?.message ?? 'Booking failed')
     });
   }
+
+  cancel(): void {
+    if (!this.appointment?.id) {
+      alert('No appointment to cancel');
+      return;
+    }
+
+    if (!confirm('Are you sure you want to cancel this appointment?')) {
+      return;
+    }
+
+    this.appointmentService.cancel(this.appointment.id).subscribe({
+      next: () => {
+        alert('Appointment canceled');
+        this.router.navigate(['/appointments']);
+      },
+      error: err => {
+        alert(err.error?.message ?? 'Failed to cancel appointment');
+      }
+    });
+  }
+
+
 }
