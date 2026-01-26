@@ -80,7 +80,7 @@ public class AppointmentRepository {
     public void update(Appointment appointment) {
         String sql = """
         UPDATE appointment
-        SET slot_id = ?, patient_id = ?, practitioner_id = ?, status = ?, comment = ?
+        SET slot_id = ?, patient_id = ?, practitioner_id = ?, comment = ?
         WHERE id = ?
     """;
 
@@ -89,7 +89,6 @@ public class AppointmentRepository {
                 appointment.getSlotId(),
                 appointment.getPatientId(),
                 appointment.getPractitionerId(),
-                appointment.getStatus(),
                 appointment.getComment(),
                 appointment.getId()
         );

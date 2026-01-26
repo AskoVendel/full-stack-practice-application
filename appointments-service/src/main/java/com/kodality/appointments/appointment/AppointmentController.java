@@ -36,7 +36,7 @@ public class AppointmentController {
     }
 
     @Get("/{id}")
-    public Appointment getSlot(Long id) {
+    public Appointment getAppointment(Long id) {
         return appointmentService.getAppointment(id);
     }
 
