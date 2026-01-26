@@ -98,5 +98,15 @@ export class AppointmentDetailsComponent implements OnInit {
     });
   }
 
+  update(): void {
+    if (!this.appointment?.id) {
+      alert('No appointment loaded to update');
+      return;
+    }
 
+    this.appointmentService.update(this.appointment).subscribe({
+      next: () => alert('Appointment updated successfully!'),
+      error: err => alert(err.error?.message ?? 'Update failed')
+    });
+  }
 }
