@@ -1,25 +1,25 @@
 import { Component, OnInit } from '@angular/core';
-import { Slot } from '../slots/slot';
 import { ActivatedRoute, Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+
+import { Slot } from '../slots/slot';
 import { SlotService } from '../slots/slot.service';
 import { AppointmentService } from '../appointments/appointment.service';
-import { FormsModule } from '@angular/forms';
-import { CommonModule } from '@angular/common';
-import { NgFor } from '@angular/common';
-import { PractitionerService } from '../Practitioners/practitioner.service'
-import { PatientService } from '../Patients/patient.service'
-import { Practitioner } from '../Practitioners/practitioner'
-import { Patient } from '../Patients/patient'
+import { PatientService } from '../Patients/patient.service';
+import { PractitionerService } from '../Practitioners/practitioner.service';
+import { Patient } from '../Patients/patient';
+import { Practitioner } from '../Practitioners/practitioner';
 
 @Component({
   standalone: true,
   selector: 'appointment-details',
-  imports: [CommonModule, NgFor, FormsModule],
-  templateUrl: './appointment-details.component.html',
+  imports: [CommonModule, FormsModule],
+  templateUrl: './appointment-details.component.html'
 })
 export class AppointmentDetailsComponent implements OnInit {
 
-  slot!: Slot;
+  slot?: Slot;
   appointment: any = {};
 
   patients: Patient[] = [];
@@ -34,28 +34,46 @@ export class AppointmentDetailsComponent implements OnInit {
     private router: Router
   ) {}
 
-  ngOnInit() {
+  ngOnInit(): void {
+
     const slotId = this.route.snapshot.queryParamMap.get('slotId');
+    const appointmentId = this.route.snapshot.paramMap.get('id');
+
 
     if (slotId) {
-      this.slotService.getSlot(+slotId).subscribe((slot: Slot) => {
-        this.slot = slot;
+      this.slotService.getSlots().subscribe(slots => {
+        this.slot = slots.find(s => s.id === +slotId);
       });
     }
 
-    this.patientService.getPatients()
-      .subscribe((p: Patient[]) => this.patients = p);
+    if (appointmentId && appointmentId !== 'new') {
+      this.appointmentService.getAppointments({ id: +appointmentId })
+        .subscribe(a => {
+          this.appointment = a[0];
 
-    this.practitionerService.getPractitioners()
-      .subscribe((p: Practitioner[]) => this.practitioners = p);
+          if (!this.slot && this.appointment.slotId) {
+            this.slotService.getSlots({ id: this.appointment.slotId }).subscribe(slots => {
+              this.slot = slots[0];
+            });
+          }
+        });
+    }
+
+    this.patientService.getPatients().subscribe(p => this.patients = p);
+    this.practitionerService.getPractitioners().subscribe(p => this.practitioners = p);
   }
 
-  book() {
+  book(): void {
+    if (!this.slot) {
+      alert('Slot not loaded');
+      return;
+    }
+
     this.appointment.slotId = this.slot.id;
 
     this.appointmentService.book(this.appointment).subscribe({
       next: () => this.router.navigate(['/appointments']),
-      error: (err: any) => alert(err.error.message)
+      error: err => alert(err.error?.message ?? 'Booking failed')
     });
   }
 }

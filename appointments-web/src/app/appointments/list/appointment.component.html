@@ -43,7 +43,7 @@
     </thead>
 
     <tbody>
-    <tr *ngFor="let a of appointments">
+    <tr *ngFor="let a of appointments" (click)="selectAppointment(a)">
         <td>{{ a.status }}</td>
         <td>{{ a.startTime }} – {{ a.endTime }}</td>
         <td>{{ getServiceName(a.service) }}</td>

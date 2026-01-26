@@ -19,6 +19,10 @@ export class AppointmentService {
       return this.http.delete<void>(`/api/appointments/${id}`);
     }
 
+    public getAppointment(id: number): Observable<Appointment> {
+      return this.http.get<Appointment>(`/api/appointments/${id}`);
+    }
+
     public getAppointments(filters?: any): Observable<Appointment[]> {
       return this.http.get<Appointment[]>('/api/appointments/views', { params: filters });
     }

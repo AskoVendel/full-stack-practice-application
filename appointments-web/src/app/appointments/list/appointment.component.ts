@@ -8,11 +8,13 @@ import { PractitionerService } from '../../Practitioners/practitioner.service';
 import { SlotService } from '../../slots/slot.service';
 import { ServiceCategory } from '../../ServiceCategory/service-category';
 import { ServiceCategoryService } from '../../ServiceCategory/service-category.service';
+import { Router } from '@angular/router';
+import { RouterModule } from '@angular/router';
 
 @Component({
   standalone: true,
   selector: 'appointment',
-  imports: [CommonModule, NgFor, FormsModule],
+  imports: [CommonModule, NgFor, FormsModule, RouterModule],
   templateUrl: 'appointment.component.html',
   styleUrl: 'appointment.component.scss'
 })
@@ -25,7 +27,8 @@ export class AppointmentComponent implements OnInit {
     private patientService: PatientService,
     private practitionerService: PractitionerService,
     private slotService: SlotService,
-    private serviceCategoryService: ServiceCategoryService
+    private serviceCategoryService: ServiceCategoryService,
+    private router: Router
   ) {}
 
   public filters: {
@@ -56,6 +59,11 @@ export class AppointmentComponent implements OnInit {
   getServiceName(code: string): string {
       return this.serviceMap[code] ?? code;
     }
+
+  selectAppointment(appointment: Appointment) {
+    console.log('Clicked appointment:', appointment);
+    this.router.navigate(['appointments', appointment.id]);
+  }
 
   ngOnInit(): void {
 

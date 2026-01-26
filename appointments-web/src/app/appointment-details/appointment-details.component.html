@@ -1,14 +1,22 @@
 <fieldset>
-    <legend>Slot</legend>
+    <input
+            type="text"
+            [value]="slot ? slot.service : appointment.service"
+            disabled
+    />
 
-    <label>Service</label>
-    <input type="text" [value]="slot.service" disabled />
+    <input
+            type="text"
+            [value]="slot ? slot.startTime : appointment.startTime"
+            disabled
+    />
 
-    <label>Start</label>
-    <input type="text" [value]="slot.startTime" disabled />
+    <input
+            type="text"
+            [value]="slot ? slot.endTime : appointment.endTime"
+            disabled
+    />
 
-    <label>End</label>
-    <input type="text" [value]="slot.endTime" disabled />
 </fieldset>
 
 <select [(ngModel)]="appointment.patientId">
