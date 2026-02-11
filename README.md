@@ -1,13 +1,11 @@
 # Appointments App
 
-## NOTES
+## Introduction
 
-* I added some tests to test basic backend functionality
-* The way some fields work in component details view is not good, but I ran out of time to improve them
+This full-stack web application originally started out as a take home assignment, but due to It's comprehensive 
+nature, I decided to turn it into a fully fledge project to practice full-stack web development
 
-This repository contains template applications (both backend and frontend) for "Appointments App" test assignment.
-
-## Prerequisites
+## Tech stack
 
 The following items have to be installed on your machine in order to get your work done:
 
@@ -50,5 +48,3 @@ ng serve
 
 and navigate to `http://localhost:4200` in your browser. You should see a very basic list of requested vacations.
 
-#
-**Happy coding!**
